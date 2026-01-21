@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="breadcrumb-section breadcrumb-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="breadcrumb-text">
+                    <p>Cảm ơn bạn đã mua sắm</p>
+                    <h1>Hoàn tất đơn hàng</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="checkout-section mt-150 mb-150">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="error-text">
+                    <i class="far fa-check-circle" style="font-size: 80px; color: #F28123; margin-bottom: 20px;"></i>
+                    <h2>Đặt hàng thành công!</h2>
+                    <p class="lead">Mã đơn hàng của bạn là: <strong>#@ViewBag.OrderId</strong></p>
+                    <p>Chúng tôi sẽ liên hệ với bạn sớm nhất để xác nhận đơn hàng.</p>
+
+                    <div class="mt-4">
+                        <a asp-controller="Home" asp-action="Index" class="boxed-btn">Về trang chủ</a>
+                        <a asp-controller="Home" asp-action="Index" class="boxed-btn black">Tiếp tục mua sắm</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

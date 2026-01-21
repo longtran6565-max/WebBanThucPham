@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Trang Quản Trị";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="admin-dashboard" style="padding: 90px 0; background-color: #f8f9fa;">
+    <div class="container">
+
+        <div class="row mb-5">
+            <div class="col-md-12 text-center">
+                <h1 style="font-weight: bold; text-transform: uppercase;">Admin</h1>
+                <p>Chào mừng quay trở lại. Hãy chọn chức năng bạn muốn thực hiện.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100 hover-effect">
+                    <div class="card-body text-center p-5">
+                        <i class="fa fa-shopping-bag fa-5x mb-4 text-dark"></i>
+                        <h3 class="card-title">QUẢN LÝ SẢN PHẨM</h3>
+                        <p class="card-text text-muted mb-4">
+                            Xem danh sách, thêm sản phẩm mới, cập nhật giá và xóa sản phẩm cũ.
+                        </p>
+
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-dark btn-lg btn-block">
+                            Truy cập <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100 hover-effect">
+                    <div class="card-body text-center p-5">
+                        <i class="fa fa-list-alt fa-5x mb-4 text-dark"></i>
+                        <h3 class="card-title">QUẢN LÝ DANH MỤC</h3>
+                        <p class="card-text text-muted mb-4">
+                            Tạo danh mục mới (Áo, Quần, Giày...) hoặc chỉnh sửa tên danh mục.
+                        </p>
+
+                        <a asp-controller="Categories" asp-action="Index" class="btn btn-dark btn-lg btn-block">
+                            Truy cập <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-effect {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+
+        .hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+    .btn-dark {
+        background-color: #000; /* Màu đen theo theme web */
+        border-radius: 0; /* Nút vuông góc theo theme */
+    }
+</style>

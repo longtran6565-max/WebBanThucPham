@@ -1,0 +1,43 @@
+﻿@model List<web2351_22300713.Models.Category>
+
+<nav class="main-menu">
+    <ul>
+        <li>
+            <a asp-controller="Home" asp-action="Index" asp-route-id="">Home</a>
+        </li>
+        <li>
+            <a asp-controller="Home" asp-action="About">About</a>
+        </li>
+
+        <li>
+            <a asp-controller="Home" asp-action="Index" asp-route-id="">Products</a>
+            <ul class="sub-menu">
+                @if (Model != null)
+                {
+                    foreach (var item in Model)
+                    {
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-route-id="@item.CategoryID">
+                                @item.CategoryName
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </li>
+        <li>
+            <a asp-controller="Home" asp-action="News">News</a>
+        </li>
+        <li>
+            <a asp-controller="Home" asp-action="Contact">Contact</a>
+        </li>
+        <li>
+            <a asp-controller="Home" asp-action="Index" asp-route-id="">Shop</a>
+        </li>
+        <li>
+            @Html.Partial("_LoginPartial")
+        </li>
+    </ul>
+</nav>

@@ -1,0 +1,27 @@
+﻿@model web2351_22300713.Models.Product
+@* ^^^ Quan trọng: Khai báo Model là 1 sản phẩm *@
+
+@{
+    // Tính toán class category ngay tại đây
+    var categoryClass = Model.Category != null
+        ? Model.Category.CategoryName.ToLower().Replace(" ", "")
+        : "";
+}
+
+<div class="col-lg-4 col-md-6 text-center @categoryClass">
+    <div class="single-product-item">
+        <div class="product-image">
+            <a asp-action="Details" asp-route-id="@Model.ProductID">
+                <img src="@Model.ImageUrl"
+                     alt="@Model.ProductName"
+                     style="height: 200px; object-fit: cover;">
+            </a>
+        </div>
+        <h3>@Model.ProductName</h3>
+        <p class="product-price"> @Model.Price.ToString("N0") đ </p>
+
+        <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.ProductID" class="cart-btn">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+        </a>
+    </div>
+</div>

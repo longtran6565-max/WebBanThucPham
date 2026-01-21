@@ -1,0 +1,21 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using web2351_22300713.AppData
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+<div class="header-icons">
+@if (SignInManager.IsSignedIn(User))
+{
+        <a class="shopping-cart" asp-controller="Cart" asp-action="Index"><i class="fas fa-shopping-cart"></i></a>
+        <a  asp-controller="User" asp-action="Logout"><i class="fas fa-user">Log Out</i></a>
+        <a class="mobile-hide search-bar-icon" href="#"><i class="fas fa-search"></i></a>
+}
+else
+{
+        <a class="user" asp-controller="User" asp-action="Login"><i class="fas fa-user"></i></a>
+        <a class="mobile-hide search-bar-icon" href="#"><i class="fas fa-search"></i></a>
+}
+</div>
+
+
+    
